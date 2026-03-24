@@ -97,9 +97,10 @@ Make sure you have [Node.js](https://nodejs.org/) (version 18+ recommended) inst
    DB_PATH=sandy.db
    ```
 
-4. Initialize and seed the database with demo users, exams, and data:
+4. Initialize and seed the database with structured demo users and precisely 5 exams of mockup data:
    ```bash
-   npm run seed
+   npm run reset-users
+   npm run seed-mock
    ```
 
 5. Start the backend server:
@@ -127,25 +128,29 @@ Make sure you have [Node.js](https://nodejs.org/) (version 18+ recommended) inst
    *The application will launch typically at http://localhost:8080 and will automatically proxy `/api` requests to the local Express backend on port `3001`.*
 
 ### User Roles for Testing
-Since you have seeded the database, you can use the following default credentials to test the platform:
+Since you have seeded the database, you can use the following default credentials to securely test the platform. A full transcript of 30 generated students is stored in `back/credentials.txt`.
 
 * **Admin Role:**
-  * Email: `admin@exam.io`
-  * Password: `password`
+  * Email: `admin1@examflow.com`
+  * Password: `pass1234`
+
+* **Staff Role:**
+  * Email: `staff1@examflow.com`
+  * Password: `pass1234`
 
 * **Student Role:**
-  * Email: `jane@exam.io`
-  * Password: `password`
+  * Email: `student1@examflow.com` (to `student30@examflow.com`)
+  * Password: `pass1234`
 
 ## 🧪 QA & System Validation
 
 The system has undergone comprehensive end-to-end testing mimicking real-world behaviors to ensure demo-readiness:
 
-* **Authentication Validation:** Verified JWT creation, local storage persistence, and secure password hashing (`bcryptjs`). The system supports a fast "demo login fallback" that seamlessly registers non-existent emails locally to prevent demo friction.
+* **Authentication Validation:** Verified JWT creation, local storage persistence, and secure password hashing (`bcryptjs`). The system securely requires explicit database accounts and does NOT fall back to dummy credentials.
 * **Role-Based Guards Secure:** Backend routes heavily enforce role-based access. A student token cannot create exams or view global dashboards.
-* **Exam Submission Guardrails:** Critical logic is validated. The system correctly identifies previous attempts, preventing duplicate submissions, and accurately parses multiple-choice inputs to evaluate scores and calculate pass rates.
+* **Exam Submission Guardrails:** Critical logic is validated. The system correctly identifies previous attempts, preventing duplicate submissions, and accurately parses multiple-choice inputs to evaluate scores and calculate pass rates entirely through SQLite transactions.
 * **Responsive State Management:** React Query ensures loading/saving indicators appear natively, and data refetches happen automatically when mutating (e.g., publishing an exam instantly updates the list).
-* **System Tolerances:** Graceful handling of empty databases, preventing NaN values for score percentages using math fallbacks, ensuring robust startup.
+* **Strict Empty States:** All frontend views guarantee graceful handling of empty databases strictly natively, rendering '0 exams' or 'No students found', entirely stripped of hardcoded array mocked objects, ensuring robust, predictable production-ready performance.
 
 ## 🤝 Contributing
 Contributions are welcome! Start by cloning the repository, creating a feature branch, and submitting a pull request for review. Please ensure any new code passes all existing linting and testing checks before submitting.

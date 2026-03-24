@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node src/server.js",
     "seed": "node src/seed.js",
+    "reset-users": "node src/create_users.js",
+    "seed-mock": "node src/create_mock_content.js",
     "start": "node src/server.js"
   },
   "keywords": [],
